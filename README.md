@@ -1,167 +1,115 @@
-# 💬 Doubt Tracker — Real-Time Classroom Q&A
+<div align="center">
+  <img src="./screenshots/landing.png" alt="Doubt Tracker Banner" width="100%" />
 
-A real-time classroom doubt management platform where students can post doubts during class,
-and faculty can view, manage, and respond to them instantly.
+  <h1>💬 Doubt Tracker</h1>
+  <p><strong>Your doubts, answered in real-time — bridge the gap between students and faculty</strong></p>
+  
+  <p>
+    <a href="https://doubt-tracker-one.vercel.app/"><img src="https://img.shields.io/badge/Live_Demo-Vercel-success?style=for-the-badge&logo=vercel" alt="Live Demo" /></a>
+    <a href="https://render.com/"><img src="https://img.shields.io/badge/Backend-Render-blue?style=for-the-badge&logo=render" alt="Backend" /></a>
+    <a href="https://reactjs.org/"><img src="https://img.shields.io/badge/React-18-blue?style=for-the-badge&logo=react" alt="React" /></a>
+  </p>
+</div>
 
----
+<br />
 
-## ✨ Features
+## 🎯 Problem Statement
 
-- **Room-based system** — Faculty creates a room, students join via Room ID
-- **Real-time updates** — All doubts sync instantly via Socket.io
-- **Role-based UI** — Separate dashboards for Student and Faculty
-- **Faculty dashboard** — Mark doubts as Answered/Important, respond inline, delete
-- **Student dashboard** — Post doubts, see live status updates and faculty responses
-- **Premium dark UI** — Glassmorphism, purple gradients, smooth animations
+During high-stakes exam preparation or intensive coding bootcamps, the traditional digital communication gap between educators and learners becomes critical. Emails get lost, forum posts go unnoticed, and chat messages become disorganized. **Doubt Tracker** is engineered to eliminate this friction by providing a premium, synchronous platform where students can seamlessly ask questions and faculty can efficiently triage, track, and resolve them live. 
 
----
+## ✨ Key Features
+
+- 🎓 **Student Doubt Submission:** Frictionless interface for students (e.g., Abhinand Nair, Ravi Kumar) to submit detailed doubts instantly.
+- 👨‍🏫 **Faculty Answer Dashboard:** A centralized command center for educators to view incoming doubts, categorize them, and respond.
+- ⚡ **Real-Time Updates:** Powered by Socket.io, ensuring that every submission, status change, and response is broadcasted instantly to all participants in the room without refreshing.
+- 🏷 **Doubt Categorization:** Faculty can tag doubts as "Important," "Answered," or "Pending" to streamline the resolution workflow.
+- 🌙 **Premium Dark UI:** Beautiful, accessible, glassmorphism-inspired design crafted with Tailwind CSS v4 and Framer Motion.
 
 ## 🛠 Tech Stack
 
-| Layer     | Technology                     |
-|-----------|--------------------------------|
-| Frontend  | React 18, Vite, Tailwind CSS 4 |
-| Animation | Framer Motion                  |
-| Backend   | Node.js, Express               |
-| Realtime  | Socket.io                      |
-| Storage   | In-memory (no DB needed)       |
+| Layer | Tools |
+| :--- | :--- |
+| **Frontend** | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg" width="20"/> React (Vite) <br/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-plain.svg" width="20"/> Tailwind CSS v4 <br/> <img src="https://pagepro.co/blog/wp-content/uploads/2020/03/framer-motion.png" width="20"/> Framer Motion |
+| **Backend** | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original.svg" width="20"/> Node.js <br/> <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original.svg" width="20" style="filter: invert(1);"/> Express |
+| **Realtime APIs** | <img src="https://raw.githubusercontent.com/devicons/devicon/master/icons/socketio/socketio-original.svg" width="20" style="filter: invert(1);"/> Socket.io (WebSockets) |
+| **Hosting** | <img src="https://assets.vercel.com/image/upload/v1588805858/repositories/vercel/logo.png" width="20" style="filter: invert(1);"/> Vercel (Frontend) <br/> <img src="https://intellyx.com/wp-content/uploads/2019/08/Render-cloud-intellyx-BC-logo.png" width="20"/> Render (Backend) |
 
----
+## 🏗 Architecture Diagram
 
-## 📂 Project Structure
-
+```mermaid
+graph TD
+    subgraph Frontend - Vercel
+    A[Student Interface] -->|WebSocket| C(Socket.io Gateway)
+    B[Faculty Dashboard] -->|WebSocket| C(Socket.io Gateway)
+    end
+    
+    subgraph Backend - Render.com
+    C --> D[Express Server]
+    D --> E[(In-Memory Room State)]
+    end
+    
+    E -.->|Live Sync Broadcast| C
+    C -.->|State Update| A
+    C -.->|State Update| B
 ```
-doubt-tracker/
-├── client/                    # React frontend
-│   ├── src/
-│   │   ├── components/
-│   │   │   ├── Header.jsx     # Sticky room header
-│   │   │   └── DoubtCard.jsx  # Individual doubt display
-│   │   ├── context/
-│   │   │   └── SocketContext.jsx  # Socket.io connection + state
-│   │   ├── pages/
-│   │   │   ├── LandingPage.jsx      # Role selection
-│   │   │   ├── JoinPage.jsx         # Name + Room ID entry
-│   │   │   ├── StudentDashboard.jsx # Student view
-│   │   │   └── FacultyDashboard.jsx # Faculty management view
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css          # Design system + theme
-│   ├── index.html
-│   ├── vite.config.js
-│   └── package.json
-├── server/                    # Node.js backend
-│   ├── index.js               # Express + Socket.io server
-│   └── package.json
-└── README.md
-```
-
----
 
 ## 🚀 Getting Started
 
-### Prerequisites
-
-- **Node.js** v18 or later
-- **npm** v9 or later
-
-### 1. Clone / Navigate
-
+### 1. Clone the repository
 ```bash
-cd doubt-tracker
+git clone https://github.com/Abhinand-Nr/Doubt-Tracker.git
+cd Doubt-Tracker
 ```
 
-### 2. Install & Start the Server
-
+### 2. Install Dependencies
+You need to install dependencies for both the client and the server.
 ```bash
+# Terminal 1 - Backend
 cd server
 npm install
-npm run dev
-```
 
-The server will start on `http://localhost:3001`.
-
-### 3. Install & Start the Client
-
-Open a **new terminal**:
-
-```bash
+# Terminal 2 - Frontend
 cd client
 npm install
-npm run dev
 ```
 
-The client will start on `http://localhost:5173`.
-
-### 4. Use the App
-
-1. Open `http://localhost:5173` in your browser
-2. Click **"Join as Faculty"** → enter your name → click **Create Room**
-3. Copy the **Room ID** shown on the dashboard
-4. Open another browser tab → go to `http://localhost:5173`
-5. Click **"Join as Student"** → enter your name + the Room ID → click **Join Room**
-6. Post doubts from the student tab — they appear in real-time on the faculty dashboard!
-
----
-
-## ⚙️ Environment Variables
-
-| Variable           | Default                  | Description              |
-|--------------------|--------------------------|--------------------------|
-| `PORT`             | `3001`                   | Server port              |
-| `VITE_SOCKET_URL`  | `http://localhost:3001`  | Socket.io server URL     |
-
-To override, create a `.env` file in the respective directory:
-
-**server/.env**
-```
-PORT=3001
-```
-
-**client/.env**
-```
+### 3. Environment Setup
+Create a `.env` file in the `client` directory:
+```env
 VITE_SOCKET_URL=http://localhost:3001
 ```
 
----
+### 4. Run the Platform locally
+```bash
+# Terminal 1 - Start the WebSocket/Express Server
+cd server
+npm start # runs on port 3001
 
-## 📡 API Endpoints
+# Terminal 2 - Start the Vite Dev Server
+cd client
+npm run dev # runs on port 5173
+```
 
-| Method | Path                   | Description             |
-|--------|------------------------|-------------------------|
-| GET    | `/api/health`          | Server health check     |
-| GET    | `/api/rooms/:id/check` | Check if a room exists  |
+## 📸 Screenshots
 
----
+### Student Doubt Submission Interface
+*Student "Abhinand Nair" submitting a conceptual React doubt, alongside incoming doubts from peers like "Ravi Kumar".*
+<img src="./screenshots/student.png" alt="Student Interface" width="100%" />
 
-## 🔌 Socket Events
+### Faculty Answer Dashboard
+*Faculty command center handling the live stream of doubts, marking them answered, and flagging important conceptual questions.*
+<img src="./screenshots/faculty.png" alt="Faculty Dashboard" width="100%" />
 
-| Event            | Direction        | Description                  |
-|------------------|------------------|------------------------------|
-| `create-room`    | Client → Server  | Faculty creates a new room   |
-| `join-room`      | Client → Server  | Student joins a room         |
-| `post-doubt`     | Client → Server  | Student posts a new doubt    |
-| `mark-answered`  | Client → Server  | Faculty toggles answered     |
-| `mark-important` | Client → Server  | Faculty toggles important    |
-| `delete-doubt`   | Client → Server  | Faculty deletes a doubt      |
-| `respond-doubt`  | Client → Server  | Faculty responds to a doubt  |
-| `room-update`    | Server → Client  | Broadcast updated room state |
+## 🤝 Contributing
 
----
+Contributions are what make the open source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
 
-## 🎨 Design System
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-- **Background:** `#0D0D0D`
-- **Surface:** `#1A1A2E`
-- **Primary:** `#7C3AED` (Purple)
-- **Accent:** `#A78BFA`
-- **Success:** `#10B981`
-- **Warning:** `#F59E0B`
-- **Danger:** `#EF4444`
-- **Font:** Inter (Google Fonts)
+## 📄 License
 
----
-
-## 📝 License
-
-MIT
+Distributed under the MIT License. See `LICENSE` for more information.
